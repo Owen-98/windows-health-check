@@ -22,3 +22,12 @@ $freeRAM = $os.FreePhysicalMemory
 $ramusage = [math]::Round((1 - $freeRAM / $totalRAM) * 100)
 write-host "RAM Usage: $ramUsage%"
 write-host ""
+
+Write-Host "----Disk Space----"
+$disk = Get-PSDrive C
+$totalSpace = [math]::Round(($disk.Used + $disk.Free) / 1GB, 2)
+$usedSpace = [math]::Round($disk.Used / 1GB, 2)
+$freeSpace = [math]::Round($disk.Free / 1GB, 2)
+Write-Host "Total Space: $totalSpace GB"
+write-host "Used Space: $usedSpace GB"
+write-host "Free Space: $freeSpace GB"
